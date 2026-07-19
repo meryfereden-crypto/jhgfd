@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 General Science Unit 1 Interactive Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-white/10 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-flask-vial text-2xl text-amber-300 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Grade 7 General Science / የ7ኛ ክፍል አጠቃላይ ሳይንስ</h1>
+                    <p class="text-xs text-indigo-200">Unit 1: Basic Concepts of Science / ምዕራፍ 1፡ መሠረታዊ የሳይንስ ፅንሰ-ሀሳቦች</p>
+                </div>
+            </div>
+            <!-- Progress Tracker Indicator -->
+            <div id="header-progress" class="hidden flex items-center gap-3 bg-white/10 px-4 py-2 rounded-xl backdrop-blur-sm">
+                <span class="text-xs font-semibold text-indigo-200" id="progress-text">Question 1/70</span>
+                <div class="w-32 bg-indigo-900/50 rounded-full h-2">
+                    <div id="progress-bar-fill" class="bg-amber-400 h-2 rounded-full transition-all duration-300" style="width: 1%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+        <section id="intro-screen" class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-slate-100 transition-all duration-500 transform hover:scale-[1.01]">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Interactive Student Assessment</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950 mt-4 leading-tight">
+                    Unit 1 Comprehensive Assessment Quiz <br>
+                    <span class="text-indigo-600 font-medium text-lg sm:text-2xl">ምዕራፍ 1 አጠቃላይ ምዘና ፈተና</span>
+                </h2>
+                <p class="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed">
+                    Welcome to the comprehensive self-grading system for Unit 1. The test consists of <strong>70 total questions</strong> carefully curated from your study notes to evaluate key educational milestones.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <!-- Registration Info Cards -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-indigo-600"></i> Assessment Blueprint / የፈተና መዋቅር
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                <strong>8 Matching Questions:</strong> Terms &amp; Definitions (ክፍል 1፡ ማዛመድ)
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                <strong>10 True or False:</strong> Concepts validation (ክፍል 2፡ እውነት ወይም ሀሰት)
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                                <strong>7 Fill-in-the-Blanks:</strong> Core keywords retention (ክፍል 3፡ ክፍት ቦታ መሙላት)
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                <strong>45 Multiple-Choice Questions:</strong> Advanced reasoning (ክፍል 4፡ ምርጫ)
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Teacher target mail notice -->
+                    <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-xl flex gap-3 text-xs text-amber-900 leading-normal">
+                        <i class="fa-solid fa-envelope-open-text text-lg text-amber-600 mt-0.5"></i>
+                        <div>
+                            <strong>Automatic Score Reporting:</strong> Upon completion, your score will be prepared for delivery to the instructor at <code class="bg-amber-100 px-1 py-0.5 rounded text-indigo-800 font-mono font-bold">mesayferedegn2@gmail.com</code>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Fields -->
+                <div class="bg-white p-6 border border-slate-100 shadow-sm rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-indigo-600"></i> Examinee Registration / የተፈታኝ ምዝገባ
+                        </h3>
+                        <form id="registration-form" class="space-y-4">
+                            <div>
+                                <label for="student-name" class="block text-xs font-semibold uppercase text-slate-500 mb-1">Full Name / ሙሉ ስም <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="student-name" required placeholder="Enter your full name" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm font-medium">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="student-id" class="block text-xs font-semibold uppercase text-slate-500 mb-1">ID Number / የመለያ ቁጥር <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-hashtag"></i>
+                                    </span>
+                                    <input type="text" id="student-id" required placeholder="Enter your ID number" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm font-medium">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <button type="button" onclick="startQuiz()" class="w-full mt-6 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-indigo-200 transition-all duration-300">
+                        <span>Begin Assessment / ፈተናውን ጀምር</span>
+                        <i class="fa-solid fa-circle-play"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-window" class="hidden">
+            <!-- Active Category Banner -->
+            <div id="category-banner" class="mb-6 p-4 rounded-2xl text-white font-bold text-sm shadow-sm flex items-center justify-between">
+                <!-- Content injected dynamically -->
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <!-- Card Header -->
+                <div class="bg-slate-50/80 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                    <span id="question-index-badge" class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full">Question 1 of 70</span>
+                    <div class="flex gap-2">
+                        <span id="score-live-badge" class="bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full border border-emerald-100">Score: 0</span>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-10">
+                    <!-- English Question -->
+                    <h3 id="question-text-en" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3">
+                        <!-- Dynamic Text -->
+                    </h3>
+                    <!-- Amharic Question Translation -->
+                    <p id="question-text-am" class="text-base sm:text-lg font-medium text-slate-600 leading-relaxed mb-8 border-l-4 border-amber-400 pl-4 bg-amber-50/30 py-2 rounded-r-xl">
+                        <!-- Dynamic Text -->
+                    </p>
+
+                    <!-- Interactive Input / Options Area -->
+                    <div id="interactive-area" class="space-y-3">
+                        <!-- Dynamic Options loaded here -->
+                    </div>
+
+                    <!-- Instant Feedback Section -->
+                    <div id="feedback-panel" class="hidden mt-8 p-6 rounded-2xl border transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div id="feedback-icon" class="text-2xl mt-1"></div>
+                            <div class="space-y-4 w-full">
+                                <h4 id="feedback-title" class="font-extrabold text-lg"></h4>
+                                <hr class="border-slate-200">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
+                                    <div class="p-3 bg-white/60 rounded-xl">
+                                        <h5 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-indigo-600">
+                                            <span class="flag-icon">🇬🇧</span> English Explanation
+                                        </h5>
+                                        <p id="explanation-en" class="text-slate-700 font-medium"></p>
+                                    </div>
+                                    <div class="p-3 bg-white/60 rounded-xl">
+                                        <h5 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-amber-700">
+                                            <span class="flag-icon">🇪🇹</span> Amharic Explanation / አማርኛ ማብራሪያ
+                                        </h5>
+                                        <p id="explanation-am" class="text-slate-700 font-medium"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Footer / Navigation -->
+                <div class="bg-slate-50 px-6 py-5 border-t border-slate-100 flex flex-wrap gap-4 justify-between items-center">
+                    <button id="btn-back" onclick="previousQuestion()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl text-sm hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back / ወደኋላ</span>
+                    </button>
+
+                    <div class="flex gap-2">
+                        <button id="btn-skip" onclick="skipQuestion()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-sm transition-all flex items-center gap-2">
+                            <span>Skip / ዝለል</span>
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2 shadow-md shadow-indigo-100">
+                            <span>Next / ቀጥል</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button id="btn-finish" onclick="submitAssessment()" class="hidden px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm transition-all flex items-center gap-2 shadow-lg shadow-emerald-200 animate-bounce">
+                            <span>Submit Assessment / ፈተናውን አስረክብ</span>
+                            <i class="fa-solid fa-square-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results-screen" class="hidden space-y-8">
+            <!-- Score Card Summary -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-700 to-violet-800 p-8 sm:p-12 text-center text-white relative">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"></div>
+                    <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                        <span class="bg-white/15 text-amber-300 font-bold px-4 py-1 rounded-full text-xs uppercase tracking-widest">Assessment Completed!</span>
+                        <h2 class="text-3xl sm:text-5xl font-black tracking-tight" id="results-title-greeting">Excellent Job!</h2>
+                        <p class="text-indigo-200 text-sm sm:text-base">Here is your customized learning performance diagnostic card.</p>
+                        
+                        <!-- Big Circular score -->
+                        <div class="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full border-4 border-white/20 bg-white/5 backdrop-blur-md shadow-inner my-4">
+                            <span class="text-5xl font-black text-amber-300" id="diagnostic-percentage">0%</span>
+                            <span class="text-xs text-white/70 mt-1 font-semibold" id="diagnostic-raw-score">0 / 70 Correct</span>
+                        </div>
+
+                        <!-- Student Details -->
+                        <div class="bg-black/10 backdrop-blur-sm p-4 rounded-2xl max-w-md mx-auto grid grid-cols-2 gap-4 text-left border border-white/5">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wider text-indigo-300 font-bold">Student Name</span>
+                                <span id="summary-student-name" class="font-bold text-sm text-white">Guest</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wider text-indigo-300 font-bold">Student ID</span>
+                                <span id="summary-student-id" class="font-bold text-sm text-white">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-100 bg-slate-50 text-center divide-x divide-y sm:divide-y-0 divide-slate-100">
+                    <div class="p-6">
+                        <span class="block text-2xl font-extrabold text-emerald-600" id="stats-correct">0</span>
+                        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Correct Answers</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="block text-2xl font-extrabold text-red-500" id="stats-incorrect">0</span>
+                        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Incorrect Answers</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="block text-2xl font-extrabold text-slate-500" id="stats-skipped">0</span>
+                        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Skipped Items</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="block text-2xl font-extrabold text-indigo-600" id="stats-time">0m 0s</span>
+                        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Time Taken</span>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="p-6 sm:p-10 bg-white border-t border-slate-100 text-center space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900">Send Your Official Diagnostic Report to the Instructor</h3>
+                    <p class="text-sm text-slate-600 max-w-xl mx-auto">
+                        In accordance with the exam protocol, click the secure dispatch button below to generate a formatted transcript containing your name, ID, category metrics, and breakdown of answers. This goes directly to your science coordinator's inbox.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button onclick="dispatchScoreEmail()" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-base shadow-lg shadow-indigo-100 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-paper-plane text-lg"></i>
+                            <span>Email Score to Instructor / ውጤት በኢሜይል ላክ</span>
+                        </button>
+                        <button onclick="copyScoresToClipboard()" class="px-6 py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-sm flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy Diagnostic Report / ሪፖርቱን ቅዳ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Question Log for Students & Instructors -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="px-6 py-5 bg-slate-900 text-white flex justify-between items-center flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold">Teacher &amp; Student Review Panel</h3>
+                        <p class="text-xs text-slate-400">Complete breakdown of every answered and skipped item in this attempt.</p>
+                    </div>
+                    <button onclick="toggleTeacherView()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span id="btn-toggle-teacher">Show Classroom Attempt Ledger</span>
+                    </button>
+                </div>
+
+                <!-- Classroom Ledger (Secret Panel) -->
+                <div id="classroom-ledger-panel" class="hidden p-6 bg-slate-50 border-b border-slate-100 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-server text-indigo-600"></i> Classroom Saved Attempts Database (Local)
+                        </h4>
+                        <button onclick="clearClassroomLedger()" class="text-xs text-red-600 hover:text-red-700 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i> Clear All History
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-sm">
+                            <thead class="bg-slate-100 font-bold text-slate-700 text-left">
+                                <tr>
+                                    <th class="p-3">Student Name</th>
+                                    <th class="p-3">Student ID</th>
+                                    <th class="p-3">Correct / Total</th>
+                                    <th class="p-3">Score %</th>
+                                    <th class="p-3">Completion Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-table-body" class="bg-white divide-y divide-slate-200 text-slate-600">
+                                <!-- Dynamic Local Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-slate-100 max-h-[600px] overflow-y-auto" id="review-item-list">
+                    <!-- Dynamic Rows mapped below -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
+            <p class="font-medium text-slate-300">Grade 7 Science Education Assessment Tool &copy; 2026</p>
+            <p>Designed for academic tracking and self-evaluation. Dedicated to <span class="text-white">mesayferedegn2@gmail.com</span>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Array holding all 70 thoroughly compiled Unit 1 questions
+        const quizData = [
+            // ================= SECTION 1: MATCHING (8 QUESTIONS) =================
+            {
+                id: 1,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the following traditional extraction process: 'Extracting medicines from plants like Damakese (Ocimum lamiifolium) and Kosso.'",
+                questionAm: "ከሚከተለው ባህላዊ የቅመም ሂደት ጋር አዛምድ፡ 'ከዕፅዋት እንደ ኮሶ እና ደማከሴ ለመድኃኒትነት የሚሆኑ ኬሚካሎችን መቀመም።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "E",
+                explanationEn: "Extracting medicinal remedies from local vegetation (like Kosso or Damakese) is a classic example of Empirical Indigenous Science based on generations of social and physical observations.",
+                explanationAm: "ከዕፅዋት (እንደ ኮሶ ወይም ደማከሴ) ለመድኃኒትነት የሚሆኑ ኬሚካሎችን መቀመም በማህበረሰቡ ውስጥ በትውልዶች የአካባቢ ምልከታ የተገኘ 'የአገር በቀል ሳይንስ' (Indigenous Science) ምሳሌ ነው።"
+            },
+            {
+                id: 2,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the concept: 'A system of knowledge recognized as Western science, which relies on universal laws established through rigorous application of the scientific method.'",
+                questionAm: "ከፅንሰ-ሀሳቡ ጋር አዛምድ፡ 'በሳይንሳዊ ዘዴን በጥብቅ በመተግበር በተረጋገጡ ሁለንተናዊ ህጎች ላይ የሚተማመን የምዕራባውያን የዕውቀት ስርዓት።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Conventional Science relies on rigorous scientific methods, systematic experimentation, peer validation, and formulation of universal laws.",
+                explanationAm: "መደበኛ ሳይንስ (Conventional Science) በሳይንሳዊ ዘዴ፣ በስልታዊ ሙከራዎች እና ሁለንተናዊ በሆኑ የሳይንስ ህጎች ላይ የተመሰረተ ነው።"
+            },
+            {
+                id: 3,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the description: 'The overlapping field of science that explores chemical processes occurring within and related to living organisms.'",
+                questionAm: "ከመግለጫው ጋር አዛምድ፡ 'በህይወት ባላቸው ፍጥረታት ውስጥ እና ከነሱ ጋር በተያያዙ የኬሚስትሪ ሂደቶች ላይ የሚያጠናው የተደራራቢ የሳይንስ ዘርፍ።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Biochemistry represents the overlapping academic field combining Biology (living systems) and Chemistry (molecular transformations).",
+                explanationAm: "ባዮኬሚስትሪ (Biochemistry) የባዮሎጂ እና የኬሚስትሪ ውህደት ሲሆን በሕያዋን ፍጥረታት ውስጥ ያሉ ኬሚካላዊ ሂደቶችን ያጠናል።"
+            },
+            {
+                id: 4,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the description: 'The science field that investigates the physical properties of materials and their chemical interactions.'",
+                questionAm: "ከመግለጫው ጋር አዛምድ፡ 'የቁሶችን አካላዊ ባህሪያት እና ኬሚካላዊ መስተጋብሮቻቸውን የሚመረምረው የተደራራቢ የሳይንስ ዘርፍ።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "G",
+                explanationEn: "Physical Chemistry marries Physics and Chemistry to interpret the mechanisms, rates, and energy dynamics driving molecular transformations.",
+                explanationAm: "ፊዚካል ኬሚስትሪ (Physical Chemistry) የኬሚስትሪ እና የፊዚክስ ውህደት ሲሆን የቁሶችን አካላዊ ባህሪያት እና መስተጋብሮች ያጠናል።"
+            },
+            {
+                id: 5,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the scientist: 'The first female professor at Addis Ababa University who researched human physiology, pesticide impacts, and medicinal plants.'",
+                questionAm: "ከሳይንቲስቱ ጋር አዛምድ፡ 'የአዲስ አበባ ዩኒቨርሲቲ የመጀመሪያዋ ሴት ፕሮፌሰር የሆኑት እና በሰው ልጅ ፊዚዮሎጂ፣ በፀረ-ተባይ መድሃኒቶች ተጽዕኖ እና በመድኃኒት ዕፅዋት ላይ ምርምር ያደረጉት።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "H",
+                explanationEn: "Professor Yalemtsehay Mekonnen is an outstanding Ethiopian researcher, pioneering female leadership at AAU and publishing key papers on pesticide safety.",
+                explanationAm: "ፕሮፌሰር ያለምፀሐይ መኮንን የአዲስ አበባ ዩኒቨርሲቲ የመጀመሪያዋ ሴት ፕሮፌሰር ሲሆኑ በሰው ልጅ ፊዚዮሎጂ እና በፀረ-ተባይ መድሃኒቶች ተጽዕኖ ላይ ሰፊ ምርምር አድርገዋል።"
+            },
+            {
+                id: 6,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the scientist: 'Discovered that berries from the endod plant act as a safe, low-cost molluscicide to prevent the spread of snail fever.'",
+                questionAm: "ከሳይንቲስቱ ጋር አዛምድ፡ 'የዕንቆቅ ተክል ፍሬዎች የቀንድ አውጣ በሽታ (ቢልሃርዝያ) ስርጭትን ለመከላከል ደህንነቱ የተጠበቀ እና ርካሽ ቀንድ አውጣ ማጥፊያ (molluscicide) መሆኑን ያረጋገጡት።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Dr. Aklilu Lemma achieved international fame for discovering the molluscicidal properties of Endod (Phytolacca dodecandra) to curb Schistosomiasis.",
+                explanationAm: "ዶ/ር አክሊሉ ለማ የዕንቆቅ ፍሬዎች የቢልሃርዝያ በሽታን የሚያስተላልፉ ቀንድ አውጣዎችን ለመግደል ፍቱን መሆናቸውን በመገንዘብ ዓለም አቀፍ ዝና ያተረፉ ኢትዮጵያዊ ሳይንቲስት ናቸው።"
+            },
+            {
+                id: 7,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the apparatus: 'Used for obtaining the mass of an object in a laboratory environment.'",
+                questionAm: "ከዕቃው ጋር አዛምድ፡ 'በላቦራቶሪ ውስጥ የአንድን ነገር ክብደት (ማስ) ለመለካት የሚያገለግል መሳሪያ።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "A triple-beam balance uses precise sliding weights along three graduated beams to measure the precise mass of objects.",
+                explanationAm: "ትሪፕል-ቢም ባላንስ (Triple-beam balance) ሶስት መለኪያዎች ያሉት የክብደት መለኪያ ሚዛን ሲሆን የአንድን ነገር ማስ (mass) በትክክል ለመለካት ያገለግላል።"
+            },
+            {
+                id: 8,
+                type: "matching",
+                category: "Matching / ማዛመድ",
+                categoryColor: "bg-blue-600",
+                questionEn: "Match the apparatus: 'Marked with a milliliter (mL) scale to measure liquid volume accurately.'",
+                questionAm: "ከዕቃው ጋር አዛምድ፡ 'የፈሳሽን መጠን (ቮልዩም) በትክክል ለመለካት በሚሊሊትር (mL) መለኪያ የተቀረጸበት።'",
+                options: [
+                    { key: "A", text: "Biochemistry (ባዮኬሚስትሪ)" },
+                    { key: "B", text: "Conventional Science (መደበኛ ሳይንስ)" },
+                    { key: "C", text: "Graduated cylinder (ሜዥሪንግ ሲሊንደር)" },
+                    { key: "D", text: "Dr. Aklilu Lemma (ዶ/ር አክሊሉ ለማ)" },
+                    { key: "E", text: "Indigenous Science (የአገር በቀል ሳይንስ)" },
+                    { key: "F", text: "Triple-beam balance (ትሪፕል-ቢም ባላንስ)" },
+                    { key: "G", text: "Physical Chemistry (ፊዚካል ኬሚስትሪ)" },
+                    { key: "H", text: "Prof. Yalemtsehay Mekonnen (ፕሮፌሰር ያለምፀሐይ መኮንን)" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A graduated cylinder is marked with an accurate milliliter scale and is ideal for measuring liquid volumes relative to basic beakers.",
+                explanationAm: "ሜዥሪንግ ሲሊንደር (Graduated cylinder) በሚሊሊትር (mL) የተቀረጸ ሲሊንደር ሲሆን የፈሳሾችን መጠን በትክክል ለመለካት ይጠቅማል።"
+            },
+
+            // ================= SECTION 2: TRUE / FALSE (10 QUESTIONS) =================
+            {
+                id: 9,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Science originates from the Latin word 'Scientia', which means 'life'.",
+                questionAm: "ሳይንስ 'ሳይንሺያ' (Scientia) ከሚለው የላቲን ቃል የመጣ ሲሆን ትርጉሙም 'ሕይወት' ማለት ነው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. The Latin word 'Scientia' translates to 'knowledge' (ዕውቀት), not life.",
+                explanationAm: "ሐሰት። 'Scientia' የሚለው የላቲን ቃል ትርጉሙ 'ዕውቀት' (knowledge) ማለት እንጂ ሕይወት ማለት አይደለም።"
+            },
+            {
+                id: 10,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Indigenous science is empirical knowledge built by local people based on social, physical, and spiritual understandings of their environment.",
+                questionAm: "የአገር በቀል ሳይንስ የአካባቢው ማህበረሰቦች በማህበራዊ፣ አካላዊ እና መንፈሳዊ ግንዛቤዎች ላይ በመመስረት ስለ ተፈጥሮ አካባቢያቸው የገነቡት ተጨባጭ ዕውቀት ነው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "T",
+                explanationEn: "True. Indigenous science integrates local physical reality alongside cultural practices, oral history, and spiritual elements.",
+                explanationAm: "እውነት። የአገር በቀል ሳይንስ ማህበረሰቡ ስለ ተፈጥሮ አካባቢው በተግባር ያካበተውን ዕውቀት ከባህልና ልምድ ጋር ያዋሃደ ስርአት ነው።"
+            },
+            {
+                id: 11,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Biophysics is a branch of natural science that studies chemical reactions occurring inside plant tissues.",
+                questionAm: "ባዮፊዚክስ በዕፅዋት ቲሹዎች ውስጥ የሚከናወኑ ኬሚካላዊ ግብረመልሶችን የሚያጠና የተፈጥሮ ሳይንስ ዘርፍ ነው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. Biophysics studies physical phenomena and physical processes inside living things. The study of chemical reactions in living systems is Biochemistry.",
+                explanationAm: "ሐሰት። ባዮፊዚክስ በህይወት ባላቸው ነገሮች ውስጥ ያሉ አካላዊ ክስተቶችን እና ሂደቶችን የሚያጠና ነው። በህይወት ባላቸው ነገሮች ውስጥ የሚከሰቱ ኬሚካላዊ ሂደቶችን የሚያጠናው ባዮኬሚስትሪ ይባላል።"
+            },
+            {
+                id: 12,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Science focuses on developing human-made solutions to real-world problems, while technology proposes and tests explanations about the natural world.",
+                questionAm: "ሳይንስ ለገሃዱ ዓለም ችግሮች ሰው ሰራሽ መፍትሄዎችን በማዘጋጀት ላይ ያተኩራል፤ ቴክኖሎጂ ደግሞ ስለ ተፈጥሮው ዓለም ማብራሪያዎችን ያቀርባል እንዲሁም ይፈትሻል።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. The definitions are swapped. Science proposes/tests explanations to generate knowledge, while technology develops human-made solutions.",
+                explanationAm: "ሐሰት። ትርጉሞቹ ተገላቢጦሽ ተቀምጠዋል። ሳይንስ ስለተፈጥሮ ዓለም እውቀት ለማግኘት ማብራሪያዎችን ያቀርባል፤ ቴክኖሎጂ ግን ለገሃዱ ዓለም ችግሮች ሰው ሰራሽ መፍትሄዎችን ያዘጋጃል።"
+            },
+            {
+                id: 13,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Michael Faraday discovered the laws of universal gravity.",
+                questionAm: "ማይክል ፋራደይ የአጽናፈ ዓለም ስበት ህግን አግኝቷል።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. Sir Isaac Newton discovered gravity. Faraday discovered electricity generation from magnetism and created the first dynamo.",
+                explanationAm: "ሐሰት። የአጽናፈ ዓለም ስበት ህግን ያገኘው ይስሐቅ ኒውተን ነው። ማይክል ፋራደይ የኤሌክትሪክ ማመንጫ (ዳይናሞ) እና ማግኔቲዝምን ያገኘ ሳይንቲስት ነው።"
+            },
+            {
+                id: 14,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "The scientific botanical name for the indigenous Kosso tree is Hagenia Abyssinica.",
+                questionAm: "ለሀገር በቀሉ የኮሶ ዛፍ ሳይንሳዊ የእፅዋት ስሙ Hagenia Abyssinica ነው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "T",
+                explanationEn: "True. Hagenia Abyssinica is the accurate taxological designation of Kosso, widely used in traditional medicine.",
+                explanationAm: "እውነት። Hagenia Abyssinica የኮሶ ዛፍ ትክክለኛ ሳይንሳዊ መጠሪያ ስም ነው።"
+            },
+            {
+                id: 15,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "To safely dilute a concentrated acid, you should always add water to the acid.",
+                questionAm: "ብርቱ አሲድን በደህና ሁኔታ ለማቅጠን ሁልጊዜ ውሃውን ወደ አሲዱ ውስጥ መጨመር አለብዎት።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. Never add water to acid because it generates explosive heat, causing splashing. Remember AW (Acid to Water) not WA!",
+                explanationAm: "ሐሰት። ወደ አሲድ ውስጥ ውሃ መጨመር ከፍተኛ ሙቀት በመፍጠር አሲዱ እንዲፈናጠር እና አደጋ እንዲያደርስ ያደርጋል። ሁልጊዜ አሲዱን ወደ ውሃ መጨመር (AW!) ይገባል።"
+            },
+            {
+                id: 16,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "A Petri dish is primarily used in biology laboratories to grow and count bacterial cultures.",
+                questionAm: "ፔትሪ ዲሽ በባዮሎጂ ላቦራቶሪ ውስጥ በዋነኝነት ባክቴሪያዎችን ለማሳደግ እና ለመቁጠር ያገለግላል።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "T",
+                explanationEn: "True. Petri dishes hold agar jelly which acts as an organic medium to grow and observe microorganism colonies.",
+                explanationAm: "እውነት። ፔትሪ ዲሽ ባክቴሪያዎችን እና ሌሎች ጥቃቅን ህዋሳትን ለማሳደግ እና ለመቁጠር የሚያገለግል ላቦራቶሪ እቃ ነው።"
+            },
+            {
+                id: 17,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "The absolute first step required when formatting a formal laboratory report is writing the 'Objective'.",
+                questionAm: "መደበኛ የላቦራቶሪ ሪፖርት ሲጻፍ የመጀመሪያው ቅደም-ተከተል 'ዓላማ' (Objective) መጻፍ ነው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "F",
+                explanationEn: "False. The first step is the 'Date', followed by the 'Title', and then the 'Objective'.",
+                explanationAm: "ሐሰት። የላቦራቶሪ ሪፖርት መጀመሪያ የሚጀመረው በ'ቀን' (Date) ከዚያ 'አርዕስት' (Title) ሲሆን 'ዓላማ' 3ኛ ደረጃ ላይ ይገኛል።"
+            },
+            {
+                id: 18,
+                type: "truefalse",
+                category: "True or False / እውነት ወይም ሀሰት",
+                categoryColor: "bg-indigo-600",
+                questionEn: "Legality and Non-Discrimination are internationally recognized ethical principles in scientific research.",
+                questionAm: "ህጋዊነት እና አድልዎ አለማድረግ በሳይንሳዊ ምርምር ውስጥ በዓለም አቀፍ ደረጃ እውቅና ያገኙ የስነ-ምግባር መርሆዎች ናቸው።",
+                options: [
+                    { key: "T", text: "True / እውነት" },
+                    { key: "F", text: "False / ሐሰት" }
+                ],
+                correctAnswer: "T",
+                explanationEn: "True. Ethical guidelines in science encompass Legality (obeying laws) and Non-Discrimination (equality in treatment of scientific contributors).",
+                explanationAm: "እውነት። ሳይንሳዊ ምርምሮች ህጋዊነትን የተከተሉ እና ዘር ወይም ጾታ ሳይለዩ ፍትሃዊ መሆን አለባቸው፤ እነዚህም የሳይንስ ስነ-ምግባር አካል ናቸው።"
+            },
+
+            // ================= SECTION 3: FILL IN THE BLANK (7 QUESTIONS) =================
+            {
+                id: 19,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "Science originates from the Latin word __________, which translates directly to 'knowledge'. (Type your answer carefully)",
+                questionAm: "ሳይንስ __________ ከሚለው የላቲን ቃል የመጣ ሲሆን ትርጉሙም 'ዕውቀት' ማለት ነው። (በትክክል ይጻፉ)",
+                correctAnswer: "Scientia",
+                explanationEn: "The term 'Scientia' is the historical Latin root from which the English word 'Science' is derived.",
+                explanationAm: "ሳይንስ (Science) የሚለው ቃል 'Scientia' (ሳይንሺያ) ከሚለው የላቲን ቃል የተገኘ ሲሆን ትርጉሙም እውቀት ማለት ነው።"
+            },
+            {
+                id: 20,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "The multidisciplinary branch that combines Biology and Physics to study physical phenomena in living systems is __________.",
+                questionAm: "በባለ ብዙ ዘርፍ እውቀት ውስጥ ባዮሎጂን እና ፊዚክስን በማዋሃድ በሕይወት ባላቸው ፍጥረታት ውስጥ አካላዊ ክስተቶችን የሚያጠናው __________ ይባላል።",
+                correctAnswer: "Biophysics",
+                explanationEn: "Biophysics merges physical concepts with molecular structures to investigate electrical, mechanical, and systemic pathways of life.",
+                explanationAm: "ባዮፊዚክስ (Biophysics) የፊዚክስ እውቀትን እና መርሆዎችን በመጠቀም በሕያዋን ፍጥረታት ውስጥ ያሉ አካላዊ ሂደቶችን ይመረምራል።"
+            },
+            {
+                id: 21,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "The Ethiopian researcher who won the prestigious World Food Prize in 2009 for breeding high-yielding, drought-tolerant hybrid sorghum is __________.",
+                questionAm: "እ.ኤ.አ. በ2009 ምርታማ እና ድርቅን መቋቋም የሚችሉ የማሽላ ዝርያዎችን በማዘጋጀታቸው የዓለም የምግብ ሽልማትን ያሸነፉት ታዋቂው ኢትዮጵያዊ የጄኔቲክስ ባለሙያ __________ ናቸው።",
+                correctAnswer: "Gebisa Ejeta",
+                explanationEn: "Professor Gebisa Ejeta developed robust hybrid sorghum varieties that saved million of lives from drought famine in Sub-Saharan Africa.",
+                explanationAm: "ፕሮፌሰር ገቢሳ እጄታ (Gebisa Ejeta) ድርቅን የሚቋቋም የማሽላ ዝርያዎችን በመፍጠር የአፍሪካን የምግብ ዋስትና ያጠናከሩና እ.ኤ.አ በ2009 የዓለም ምግብ ሽልማትን ያገኙ የሰብል አራቢ ናቸው።"
+            },
+            {
+                id: 22,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "The laboratory metal grip device used to transport hot beakers and lift hot crucible lids is called __________.",
+                questionAm: "የሞቀ ቢከርን ለማንቀሳቀስ እና የክሩሲብል ክዳኖችን ለማንሳት የሚያገለግል የላቦራቶሪ የብረት ጉጠት __________ ይባላል።",
+                correctAnswer: "Tongs",
+                explanationEn: "Tongs are safety holding tools designed specifically to prevent burns and accidental chemical spills when moving hot lab glassware.",
+                explanationAm: "ጉጠት (Tongs) የሞቁ የላብራቶሪ እቃዎችን ያለ አደጋ ለማንቀሳቀስ የሚያገለግል የደህንነት መሳሪያ ነው።"
+            },
+            {
+                id: 23,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "In the critical laboratory chemical safety rules, 'AW' translates to: always add 'Acid to _________'.",
+                questionAm: "በባህላዊው የላቦራቶሪ ደህንነት ደንብ 'AW' ሲተረጎም፡ ሁልጊዜ 'አሲድ ወደ _________' መጨመርን ያሳያል።",
+                correctAnswer: "Water",
+                explanationEn: "AW stands for 'Acid to Water'. Acid must be introduced slowly into water to dissipate heat and prevent violent splashes.",
+                explanationAm: "AW ማለት አሲድን ወደ ውሃ (Acid to Water) ቀስ እያሉ መጨመር ማለት ነው። ይህ የአሲዱ ሙቀት በውሃው እንዲዋጥ በማድረግ የመፈናጠር አደጋን ይከላከላል።"
+            },
+            {
+                id: 24,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "The final, 11th step when writing a comprehensive laboratory report is the __________.",
+                questionAm: "አጠቃላይ የላቦራቶሪ ሪፖርት በሚዘጋጅበት ጊዜ 11ኛው እና የመጨረሻው ቅደም-ተከተል __________ ይባላል።",
+                correctAnswer: "Conclusion",
+                explanationEn: "The Conclusion completes the laboratory report by summarizing results and stating whether the initial objectives were achieved.",
+                explanationAm: "መደምደሚያ (Conclusion) የላቦራቶሪ ሙከራ ሪፖርት የመጨረሻው ክፍል ሲሆን፥ በሙከራው የተገኘውን አጠቃላይ ውጤት ያጠቃልላል።"
+            },
+            {
+                id: 25,
+                type: "fillblank",
+                category: "Fill in the Blank / ክፍት ቦታ መሙላት",
+                categoryColor: "bg-violet-600",
+                questionEn: "Marie Curie won her Nobel Prizes for discovering the elemental metals polonium and __________.",
+                questionAm: "ማሪ ኩሪ ፖሎኒየም እና __________ የተባሉትን ሬዲዮአክቲቭ ንጥረ ነገሮች በማግኘቷ የኖቤል ተሸላሚ ሆናለች።",
+                correctAnswer: "radium",
+                explanationEn: "Marie Curie pioneered radioactivity research, isolating both Polonium (named after her homeland Poland) and Radium.",
+                explanationAm: "ማሪ ኩሪ የሬዲዮአክቲቪቲ ምርምር ፈር ቀዳጅ ስትሆን ፖሎኒየም እና ራዲየም (Radium) የተባሉ ንጥረ ነገሮችን ለይታ በማግኘቷ የኖቤል ሽልማት አግኝታለች።"
+            },
+
+            // ================= SECTION 4: MULTIPLE-CHOICE (45 QUESTIONS) =================
+            // Strict distribution: A: 11, B: 11, C: 11, D: 12. Pattern rotated below.
+            {
+                id: 26,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the Latin origin word from which the concept of science is derived?",
+                questionAm: "የሳይንስ ጽንሰ-ሀሳብ የተገኘበት የላቲን ምንጭ ቃል የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Scientia" },
+                    { key: "B", text: "Socius" },
+                    { key: "C", text: "Scire" },
+                    { key: "D", text: "Sanctus" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Scientia is the Latin root meaning knowledge. This forms the linguistic basis for the modern word science.",
+                explanationAm: "Scientia ማለት 'ዕውቀት' ማለት ሲሆን የዘመናዊው 'ሳይንስ' (Science) ቃል መነሻ ነው።"
+            },
+            {
+                id: 27,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following describes a classical indigenous science technique practiced in Ethiopia?",
+                questionAm: "በኢትዮጵያ ውስጥ ከጥንት ጀምሮ የተተገበረ የአገር በቀል ሳይንስ ዘዴን የሚገልጸው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Synthesizing synthetic polymers in a centrifuge" },
+                    { key: "B", text: "Preserving meat using salt and smoke drying" },
+                    { key: "C", text: "Analyzing bacterial DNA using modern PCR kits" },
+                    { key: "D", text: "Calibrating a digital laser thermometer" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Salting and smoke drying meat protects it from bacterial decomposition, representing a sophisticated traditional preservation science.",
+                explanationAm: "ስጋን በጨው እና በጭስ ማድረቅ በባክቴሪያዎች እንዳይበሰብስ የሚጠብቅ ባህላዊ የአገር በቀል ሳይንስ ጥበብ ነው።"
+            },
+            {
+                id: 28,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the scientific taxonomic botanical name of the traditional vermifuge plant 'Kosso'?",
+                questionAm: "ለባህላዊው የኮሶ ዛፍ ሳይንሳዊ የእፅዋት ስያሜ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Eucalyptus globulus" },
+                    { key: "B", text: "Ocimum lamiifolium" },
+                    { key: "C", text: "Hagenia Abyssinica" },
+                    { key: "D", text: "Phytolacca dodecandra" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Kosso is scientifically classified as Hagenia Abyssinica. It has been used for centuries to expel tapeworms.",
+                explanationAm: "የኮሶ ዛፍ ሳይንሳዊ ስም Hagenia Abyssinica ሲሆን በባህላዊ ህክምና የወስፋት ማጥፊያ በመሆን ያገለግላል።"
+            },
+            {
+                id: 29,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The traditional medicinal plant 'Damakese' is scientifically known as:",
+                questionAm: "ደማከሴ የተባለው ባህላዊ የመድኃኒት ዕፅዋት በሳይንሳዊ ስሙ ማን ይባላል?",
+                options: [
+                    { key: "A", text: "Hagenia Abyssinica" },
+                    { key: "B", text: "Eucalyptus globulus" },
+                    { key: "C", text: "Cordia africana" },
+                    { key: "D", text: "Ocimum lamiifolium" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Ocimum lamiifolium is the scientific name for Damakese, a plant widely used in Ethiopian homes to alleviate colds and fevers.",
+                explanationAm: "Ocimum lamiifolium የደማከሴ ሳይንሳዊ ስም ሲሆን በቤት ውስጥ ጉንፋን እና ትኩሳትን ለማስታገስ በብዛት ጥቅም ላይ ይውላል።"
+            },
+            {
+                id: 30,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which primary branch of natural science studies properties, structures, and composition of substances?",
+                questionAm: "የቁሶችን ባህሪያት፣ ውህደት፣ መዋቅር እና ለውጥ የሚያጠናው ዋነኛው የተፈጥሮ ሳይንስ ዘርፍ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Chemistry" },
+                    { key: "B", text: "Biology" },
+                    { key: "C", text: "Physics" },
+                    { key: "D", text: "Geology" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Chemistry deals with chemical changes, elements, bonding, and molecular characteristics of all physical substances.",
+                explanationAm: "ኬሚስትሪ የቁሶችን አቶሚክ አወቃቀር፣ ውህደት እና ኬሚካላዊ ለውጦችን የሚያጠና የሳይንስ ዘርፍ ነው።"
+            },
+            {
+                id: 31,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following field studies the physical properties and energetic states of materials and chemical reactions?",
+                questionAm: "የቁሶችን አካላዊ ባህሪያት እና ኬሚካላዊ መስተጋብሮቻቸውን የጉልበት ለውጥ የሚያጠናው የትኛው መስክ ነው?",
+                options: [
+                    { key: "A", text: "Biophysics" },
+                    { key: "B", text: "Physical Chemistry" },
+                    { key: "C", text: "Biochemistry" },
+                    { key: "D", text: "Astrophysics" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Physical chemistry investigates chemical systems through physical variables such as thermodynamics, kinetics, and quantum states.",
+                explanationAm: "ፊዚካል ኬሚስትሪ (Physical Chemistry) የፊዚክስ ህጎችን በመጠቀም የኬሚካላዊ ሂደቶችን ፍጥነት እና ሙቀት ለውጥ ያጠናል።"
+            },
+            {
+                id: 32,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The practical, systematic application of scientific knowledge to build tools that ease human labor is called:",
+                questionAm: "የሰውን ልጅ ስራ ቀላል ለማድረግ የሳይንስ እውቀትን በተግባር ላይ ማዋል ምን ይባላል?",
+                options: [
+                    { key: "A", text: "Ethics" },
+                    { key: "B", text: "Hypothesis" },
+                    { key: "C", text: "Technology" },
+                    { key: "D", text: "Epistemology" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Technology uses scientific discoveries and mathematical proofs to invent concrete, beneficial tools.",
+                explanationAm: "ቴክኖሎጂ (Technology) የሳይንስን እውቀት በመጠቀም የሰውን ህይወት የሚያቃልሉ መሳሪያዎችን ማምረት ነው።"
+            },
+            {
+                id: 33,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which world-renowned physicist formulated the three basic laws of motion and universal gravity?",
+                questionAm: "ሶስቱን የእንቅስቃሴ ህጎች እና የአጽናፈ ዓለም ስበት ህግን ያገኘው ታዋቂው ሳይንቲስት ማን ነው?",
+                options: [
+                    { key: "A", text: "Albert Einstein" },
+                    { key: "B", text: "Michael Faraday" },
+                    { key: "C", text: "Marie Curie" },
+                    { key: "D", text: "Isaac Newton" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Sir Isaac Newton's pioneering mathematical formulations laid the groundwork for classical mechanics and gravitational studies.",
+                explanationAm: "ይስሐቅ ኒውተን (Isaac Newton) የእንቅስቃሴ ህጎችን እና ስበትን በማግኘት ዘመናዊ ፊዚክስን የመሰረተ ሳይንቲስት ነው።"
+            },
+            {
+                id: 34,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which female scientist discovered Polonium and Radium, pioneering the field of radioactivity?",
+                questionAm: "ፖሎኒየም እና ራዲየም የተባሉትን ንጥረ ነገሮች በማግኘቷ የኖቤል ተሸላሚ የሆነችው እንስት ሳይንቲስት ማን ናት?",
+                options: [
+                    { key: "A", text: "Marie Curie" },
+                    { key: "B", text: "Rosalind Franklin" },
+                    { key: "C", text: "Jane Goodall" },
+                    { key: "D", text: "Lise Meitner" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Marie Curie remains the only person to win Nobel Prizes in two different scientific fields: Physics and Chemistry.",
+                explanationAm: "ማሪ ኩሪ (Marie Curie) በፊዚክስ እና በኬሚስትሪ የኖቤል ሽልማት በማሸነፍ ታሪክ የሰራች ድንቅ ሳይንቲስት ናት።"
+            },
+            {
+                id: 35,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which scientist discovered electricity generation from magnetic fields and built the first dynamo?",
+                questionAm: "ከማግኔት ኤሌክትሪክ ማመንጨትን ያገኘው እና የመጀመሪያውን ኤሌክትሪክ ማመንጫ (ዳይናሞ) የሰራው ማን ነው?",
+                options: [
+                    { key: "A", text: "Thomas Edison" },
+                    { key: "B", text: "Michael Faraday" },
+                    { key: "C", text: "Alessandro Volta" },
+                    { key: "D", text: "Nikola Tesla" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Michael Faraday established electromagnetic induction, forming the entire basis for modern electric generator technologies.",
+                explanationAm: "ማይክል ፋራደይ (Michael Faraday) ኤሌክትሮማግኔቲክ ኢንዳክሽንን በማግኘት የዘመናዊ የኃይል ማመንጫዎች መነሻ የሆነውን ዳይናሞ የፈጠረ ነው።"
+            },
+            {
+                id: 36,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Who developed the landmark Special Theory of Relativity in 1905, changing physics forever?",
+                questionAm: "በ1905 የልዩ አንጻራዊነት ቲዎሪን (Special Theory of Relativity) ያዘጋጀው ታዋቂው ሳይንቲስት ማን ነው?",
+                options: [
+                    { key: "A", text: "Niels Bohr" },
+                    { key: "B", text: "Max Planck" },
+                    { key: "C", text: "Albert Einstein" },
+                    { key: "D", text: "Galileo Galilei" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Albert Einstein introduced relativity, proving that space, time, and mass are interlinked and speed of light is constant.",
+                explanationAm: "አልበርት អែងስታይን (Albert Einstein) የልዩ አንጻራዊነት ንድፈ-ሀሳብን በማዘጋጀት ስለ ህዋ እና ጊዜ አዲስ እይታን ሰጥቷል።"
+            },
+            {
+                id: 37,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The famous Ethiopian researcher who won the World Food Prize in 2009 is Prof. Gebisa Ejeta. Which crop did he breed?",
+                questionAm: "እ.ኤ.አ በ2009 የዓለም ምግብ ሽልማት ያሸነፉት ፕሮፌሰር ገቢሳ እጄታ በየትኛው ሰብል ላይ ምርምር አደረጉ?",
+                options: [
+                    { key: "A", text: "Teff" },
+                    { key: "B", text: "Wheat" },
+                    { key: "C", text: "Maize" },
+                    { key: "D", text: "Sorghum" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Prof. Gebisa Ejeta bred high-yielding, drought-tolerant hybrid Sorghum (ማሽላ) strains that also resist Striga weed.",
+                explanationAm: "ፕሮፌሰር ገቢሳ እጄታ ድርቅን እና ተምች አረምን መቋቋም የሚችል የማሽላ (Sorghum) ዝርያን በማዘጋጀታቸው የኖቤል እኩያ የሆነውን ሽልማት አግኝተዋል።"
+            },
+            {
+                id: 38,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which ethical principle in science demands that experimental results and data must never be fabricated?",
+                questionAm: "በሙከራ የተገኙ መረጃዎች እና ውጤቶች በፍፁም መጭበርበር የለባቸውም የሚለው የሳይንስ ስነ-ምግባር የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Honesty" },
+                    { key: "B", text: "Legality" },
+                    { key: "C", text: "Objectivity" },
+                    { key: "D", text: "Competence" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Honesty is the most fundamental ethical value, requiring truthful representation of methodology, data, and conclusions.",
+                explanationAm: "ታማኝነት (Honesty) በሳይንስ ውስጥ እጅግ መሰረታዊ ስነ-ምግባር ሲሆን፥ መረጃዎችን ያለ መጭበርበር በትክክል ማቅረብን ያካትታል።"
+            },
+            {
+                id: 39,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the primary function of a triple-beam balance in a school laboratory?",
+                questionAm: "ትሪፕል-ቢም ባላንስ በሳይንስ ላቦራቶሪ ውስጥ ዋነኛ አገልግሎቱ ምንድነው?",
+                options: [
+                    { key: "A", text: "Measuring liquid volume" },
+                    { key: "B", text: "Measuring mass of an object" },
+                    { key: "C", text: "Measuring atmospheric pressure" },
+                    { key: "D", text: "Heating dry specimens" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "The triple-beam balance compares gravity force on unknown masses against standard sliding counterweights.",
+                explanationAm: "ትሪፕል-ቢም ባላንስ (Triple-beam balance) የአንድን ነገር ክብደት (ማስ) ለመለካት የሚያገለግል መሳሪያ ነው።"
+            },
+            {
+                id: 40,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following glassware is specifically designed to measure liquid volume with high precision?",
+                questionAm: "ፈሳሾችን ከፍተኛ ትክክለኛነት ባለው መልኩ ለመለካት የሚረዳው የላቦራቶሪ መስታወት የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Beaker" },
+                    { key: "B", text: "Test tube" },
+                    { key: "C", text: "Graduated cylinder" },
+                    { key: "D", text: "Petri dish" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A graduated cylinder has uniform calibration markings that provide significantly lower volumetric error than a beaker.",
+                explanationAm: "ሜዥሪንግ ሲሊንደር (Graduated cylinder) በሚሊሊትር ሚዛን የተቀረጸበት በመሆኑ የፈሳሾችን መጠን በትክክል ለመለካት ከቢከር የበለጠ ተመራጭ ነው።"
+            },
+            {
+                id: 41,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "If you need to lift a hot beaker or remove hot lids from crucibles, which lab device must be used?",
+                questionAm: "የጋለ ቢከርን ለማንቀሳቀስ ወይም የጋለ የክሩሲብል ክዳንን ለማንሳት የትኛውን የላብራቶሪ መገልገያ መጠቀም አለብዎት?",
+                options: [
+                    { key: "A", text: "Spatula" },
+                    { key: "B", text: "Thermometer" },
+                    { key: "C", text: "Glass rod" },
+                    { key: "D", text: "Tongs" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Laboratory tongs are insulated metal tools designed specifically to securely grip hot cylindrical containers.",
+                explanationAm: "የላቦራቶሪ ጉጠት (Tongs) ትኩስ እቃዎችን ከሩቅ በመያዝ እጅ እንዳይቃጠል የሚከላከል መሳሪያ ነው።"
+            },
+            {
+                id: 42,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What gas-fed heating device is used in science labs to heat flame-safe contents under controlled fire?",
+                questionAm: "በላቦራቶሪ ውስጥ ከእሳት ጋር ደህንነታቸው የተጠበቁ ቁሶችን ለማሞቅ የሚያገለግለው በጋዝ የሚሰራ እሳት መፍጠሪያ መሳሪያ ምንድነው?",
+                options: [
+                    { key: "A", text: "Bunsen burner" },
+                    { key: "B", text: "Electric balance" },
+                    { key: "C", text: "Desiccator" },
+                    { key: "D", text: "Petri dish" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "A Bunsen Burner produces a single open gas flame, which can be adjusted for oxygen ratio to yield oxidizing or reducing flames.",
+                explanationAm: "ቡንሰን በርነር (Bunsen burner) የጋዝ እሳት በመፍጠር በላቦራቶሪ ውስጥ ቁሶችን ለማሞቅ የሚያገለግል መሳሪያ ነው።"
+            },
+            {
+                id: 43,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following is an absolute safety rule inside a science laboratory?",
+                questionAm: "በሳይንስ ላቦራቶሪ ውስጥ በፍፁም ሊተገበር የሚገባው የደህንነት ህግ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Taste chemical powders to identify them" },
+                    { key: "B", text: "Wear open-toed sandals and loose hair" },
+                    { key: "C", text: "Never eat, drink, or chew gum in the laboratory" },
+                    { key: "D", text: "Store acids in open paper boxes" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Eating or drinking in the lab introduces risk of chemical ingestion, contamination, or exposure to volatile fumes.",
+                explanationAm: "በላብራቶሪ ውስጥ ምግብ መመገብ ወይም መጠጣት መርዛማ የሆኑ ኬሚካሎች በስህተት ወደ ሰውነታችን እንዳይገቡ ለመከላከል በጥብቅ የተከለከለ ነው።"
+            },
+            {
+                id: 44,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What does the 'AW' safety guideline stand for in lab chemical preparation?",
+                questionAm: "በላቦራቶሪ ውስጥ ኬሚካሎችን ሲያዘጋጁ 'AW' የሚለው የደህንነት መመሪያ ምን ማለት ነው?",
+                options: [
+                    { key: "A", text: "Always wear aprons" },
+                    { key: "B", text: "Acid to Water" },
+                    { key: "C", text: "Water to Acid" },
+                    { key: "D", text: "Air and Water mix" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Acid to Water (AW) is the rule. Introduce acid into water slowly, never water into acid to avoid flash boiling.",
+                explanationAm: "AW ማለት አሲድን ወደ ውሃ (Acid to Water) መጨመር ሲሆን፥ ይህ ኃይለኛ የሙቀት መፈንዳትን ይከላከላል።"
+            },
+            {
+                id: 45,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the first step when constructing a professional scientific laboratory report?",
+                questionAm: "ሙያዊ የላቦራቶሪ የሙከራ ሪፖርት ሲጻፍ የመጀመሪያው መሆን ያለበት ምንድነው?",
+                options: [
+                    { key: "A", text: "Title" },
+                    { key: "B", text: "Objective" },
+                    { key: "C", text: "Date" },
+                    { key: "D", text: "Theory" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A structured scientific report begins with the Date, establishing chronological validation for the investigation.",
+                explanationAm: "የላቦራቶሪ ሪፖርት መጀመሪያ የሚጀመረው በ'ቀን' (Date) ሲሆን ይህም ሙከራው የተደረገበትን ጊዜ ይመዘግባል።"
+            },
+            {
+                id: 46,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which section of the laboratory report details the core scientific hypotheses, rules, and underlying knowledge?",
+                questionAm: "በላቦራቶሪ ሪፖርት ውስጥ ዋና ዋና ሳይንሳዊ መላምቶችን፣ ህጎችን እና መሠረታዊ እውቀቶችን የያዘው የትኛው ክፍል ነው?",
+                options: [
+                    { key: "A", text: "Procedure" },
+                    { key: "B", text: "Observation" },
+                    { key: "C", text: "Result" },
+                    { key: "D", text: "Theory" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "The Theory section supplies the baseline equations, chemical mechanisms, or physics laws on which the lab is established.",
+                explanationAm: "የመላምት ወይም ንድፈ-ሀሳብ (Theory) ክፍል ለሙከራው መሠረት የሆኑትን ሳይንሳዊ ህጎች እና ቀመሮች ያብራራል።"
+            },
+            {
+                id: 47,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Dr. Aklilu Lemma discovered the low-cost molluscicide potential of Endod. What is the botanical name of Endod?",
+                questionAm: "ዶ/ር አክሊሉ ለማ የዕንቆቅን ቀንድ አውጣ ማጥፊያነት አገኙ። የዕንቆቅ ሳይንሳዊ የእፅዋት ስያሜ ምንድነው?",
+                options: [
+                    { key: "A", text: "Phytolacca dodecandra" },
+                    { key: "B", text: "Hagenia Abyssinica" },
+                    { key: "C", text: "Eucalyptus globulus" },
+                    { key: "D", text: "Ocimum lamiifolium" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Phytolacca dodecandra is the botanical classification of Endod, an Ethiopian berry whose saponins destroy vector snails.",
+                explanationAm: "የዕንቆቅ ተክል ሳይንሳዊ መጠሪያ Phytolacca dodecandra ሲሆን ፍሬው ቀንድ አውጣዎችን የሚገድል ሳፖኒን የተባለ ኬሚካል ይዟል።"
+            },
+            {
+                id: 48,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which plant is known as Eucalyptus globulus, widely used in Ethiopia to extract oil and treat respiratory symptoms?",
+                questionAm: "Eucalyptus globulus በመባል የሚታወቀው እና በኢትዮጵያ ውስጥ ዘይት ለማውጣትና ለጉንፋን ህክምና የሚያገለግለው ተክል የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Kosso" },
+                    { key: "B", text: "Damakese" },
+                    { key: "C", text: "Endod" },
+                    { key: "D", text: "Bahrzaf" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Eucalyptus globulus is Bahrzaf. Traditional remedies steam its leaves to clear nasal passages and treat respiratory infections.",
+                explanationAm: "Eucalyptus globulus የባህርዛፍ ዛፍ ሳይንሳዊ ስያሜ ሲሆን፥ ቅጠሉን በማፍላት የሚወጣው ትነት ለጉንፋንና ለመተንፈሻ አካል ህክምና ባህላዊ መፍትሄ ነው።"
+            },
+            {
+                id: 49,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Professor Yalemtsehay Mekonnen, the first female professor at AAU, conducted extensive research on human physiology and:",
+                questionAm: "የአዲስ አበባ ዩኒቨርሲቲ የመጀመሪያዋ ሴት ፕሮፌሰር የሆኑት ያለምፀሐይ መኮንን በሰው ልጅ ፊዚዮሎጂ እና በምን ላይ ሰፊ ምርምር አድርገዋል?",
+                options: [
+                    { key: "A", text: "Pesticide impacts on human health" },
+                    { key: "B", text: "Universal motion theories" },
+                    { key: "C", text: "Sorghum hybridization genetics" },
+                    { key: "D", text: "Polonium and Radium isotopes" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Prof. Yalemtsehay Mekonnen researched how agricultural pesticide exposures impact human health and studied indigenous medicinal plants.",
+                explanationAm: "ፕሮፌሰር ያለምፀሐይ መኮንን የፀረ-ተባይ መድሃኒቶች በሰው ጤና ላይ የሚያደርሱትን ተጽዕኖ እና የመድኃኒት ዕፅዋትን ባህሪያት መርምረዋል።"
+            },
+            {
+                id: 50,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Who worked extensively to protect biodiversity and champion genetic resource rights for local communities in Ethiopia?",
+                questionAm: "በኢትዮጵያ ውስጥ የብዝሃ ሕይወት ጥበቃን እና የማህበረሰቦችን የጄኔቲክ ሀብቶች መብት ለማረጋገጥ በስፋት የሰራው ማነው?",
+                options: [
+                    { key: "A", text: "Prof. Gebisa Ejeta" },
+                    { key: "B", text: "Dr. Tewolde Berhan Gebre Egziabher" },
+                    { key: "C", text: "Dr. Aklilu Lemma" },
+                    { key: "D", text: "Prof. Yalemtsehay Mekonnen" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Dr. Tewolde Berhan Gebre Egziabher was an internationally acclaimed environmentalist who shaped Africa's stance on biosafety protocols.",
+                explanationAm: "ዶ/ር ተወልደብርሃን ገብረእግዚአብሔር የብዝሃ ሕይወት ጥበቃን እና የአካባቢውን ማህበረሰቦች የጄኔቲክ ሀብቶች መብት ለማስጠበቅ በዓለም አቀፍ ደረጃ በስፋት የታገሉ ምሁር ናቸው።"
+            },
+            {
+                id: 51,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following describes an overlapping field between Biology and Chemistry?",
+                questionAm: "ከሚከተሉት ውስጥ በባዮሎጂ እና በኬሚስትሪ መካከል ያለውን የተደራራቢ የሳይንስ ዘርፍ የሚገልጸው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Biophysics" },
+                    { key: "B", text: "Astrophysics" },
+                    { key: "C", text: "Biochemistry" },
+                    { key: "D", text: "Physical Chemistry" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Biochemistry is the molecular study of life, studying cell respiration, metabolism, genetics, and enzymatic processes.",
+                explanationAm: "ባዮኬሚስትሪ (Biochemistry) በሕያዋን ፍጥረታት ውስጥ ያሉትን ኬሚካላዊ ሂደቶችና ሞለኪውላዊ መስተጋብሮች የሚያጠና ዘርፍ ነው።"
+            },
+            {
+                id: 52,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What laboratory safety hazard sign depicts substances that can destroy living tissues or corrode metal surfaces?",
+                questionAm: "ሕያው ሕብረ ሕዋሳትን የሚያበላሹ ወይም የብረት ገጽታዎችን የሚበሉ ኬሚካሎችን የሚያሳየው የላቦራቶሪ የአደጋ ምልክት የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Toxic hazard" },
+                    { key: "B", text: "Electrical hazard" },
+                    { key: "C", text: "High voltage" },
+                    { key: "D", text: "Corrosives" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "The corrosive symbol (usually depicting acid pouring on a hand and metal) warns users about strong acids or bases.",
+                explanationAm: "የሚበሉ (Corrosives) ቁሶች ምልክት ኬሚካሉ በሰውነት ወይም በብረት ላይ ሲፈስ መብላቱን የሚያሳይ ምስል ሲሆን ይህም ብርቱ አሲዶችን ያሳያል።"
+            },
+            {
+                id: 53,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The safety principle that guides scientists to be unbiased and base findings purely on physical facts is called:",
+                questionAm: "ሳይንቲስቶች ከግል ስሜት ነጻ እንዲሆኑ እና ግኝቶቻቸውን ሙሉ በሙሉ በተጨባጭ እውነታዎች ላይ ብቻ እንዲመሰርቱ የሚመራው የስነ-ምግባር መርህ ምንድነው?",
+                options: [
+                    { key: "A", text: "Objectivity" },
+                    { key: "B", text: "Responsibility" },
+                    { key: "C", text: "Openness" },
+                    { key: "D", text: "Competence" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Objectivity requires scientists to remain neutral and avoid letting personal interests, expectations, or biases distort data.",
+                explanationAm: "ተጨባጭነት ወይም ገለልተኝነት (Objectivity) ማለት ሳይንቲስቶች ከግል ስሜት እና አድልዎ ነጻ ሆነው መረጃን ብቻ መሰረት አድርገው እንዲሰሩ የሚጠይቅ መርህ ነው።"
+            },
+            {
+                id: 54,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What safety equipment must you locate and know how to operate in case an uncontrolled fire breaks out in the laboratory?",
+                questionAm: "በላቦራቶሪ ውስጥ ድንገተኛ እሳት ቢነሳ እንዴት እንደሚሰራ ማወቅ ያለብዎት የደህንነት መሳሪያ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Petri dish" },
+                    { key: "B", text: "Fire extinguisher" },
+                    { key: "C", text: "Triple-beam balance" },
+                    { key: "D", text: "Graduated cylinder" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Knowing the precise location and technique to use a fire extinguisher is critical for saving lives and laboratory property.",
+                explanationAm: "በላብራቶሪ ውስጥ ድንገተኛ እሳትን ለማጥፋት የእሳት ማጥፊያ (Fire extinguisher) የሚገኝበትን ቦታ እና አጠቃቀሙን ቀድሞ ማወቅ ወሳኝ ነው።"
+            },
+            {
+                id: 55,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which branch of science studies human interactions, society, and social relationships?",
+                questionAm: "ስለ ሰው ልጅ መስተጋብር፣ ማህበረሰብ እና ማህበራዊ ግንኙነቶች የሚያጠናው የሳይንስ ዘርፍ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Natural Science" },
+                    { key: "B", text: "Earth Science" },
+                    { key: "C", text: "Social Science" },
+                    { key: "D", text: "Biochemistry" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Social Science encompasses economics, sociology, political science, and history to evaluate systemic human patterns.",
+                explanationAm: "ማህበራዊ ሳይንስ (Social Science) የሰውን ልጅ ባህሪ፣ ታሪክ፣ ባህልና ማህበራዊ ግንኙነቶችን የሚያጠና የሳይንስ ዘርፍ ነው።"
+            },
+            {
+                id: 56,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "In a laboratory report, the detailed procedural timeline and list of steps to conduct the experiment is called:",
+                questionAm: "በላቦራቶሪ ሪፖርት ውስጥ ሙከራውን ለማከናወን የተወሰዱት ዝርዝር የደረጃ በደረጃ የአሰራር ቅደም-ተከተል ምን ይባላል?",
+                options: [
+                    { key: "A", text: "Result" },
+                    { key: "B", text: "Theory" },
+                    { key: "C", text: "Discussion" },
+                    { key: "D", text: "Procedure" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "The Procedure represents a clear recipe-like guide written sequentially so other scientists can replicate the experiment.",
+                explanationAm: "አሰራር ወይም ቅደም-ተከተል (Procedure) ሌሎች ሳይንቲስቶች ሙከራውን በተመሳሳይ መንገድ መድገም እንዲችሉ የሚረዳ ደረጃ በደረጃ የሚጻፍ መመሪያ ነው።"
+            },
+            {
+                id: 57,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the primary function of laboratory goggles?",
+                questionAm: "የላቦራቶሪ መከላከያ መነጽሮች (Goggles) ዋነኛ ጥቅም ምንድነው?",
+                options: [
+                    { key: "A", text: "To protect your eyes from chemical splashes and debris" },
+                    { key: "B", text: "To magnify small bacteria cells" },
+                    { key: "C", text: "To filter UV radiation from fluorescent bulbs" },
+                    { key: "D", text: "To improve reading speed of lab procedures" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Safety goggles seal tightly around the orbits to shield eyes from flying glass, liquid chemical droplets, or hazardous vapors.",
+                explanationAm: "የመከላከያ መነጽሮች (Goggles) ከኬሚካል ፈሳሾች እና ከሚፈናጠሩ ስብርባሪዎች አይኖቻችንን ለመጠበቅ የሚያገለግሉ የደህንነት መሳሪያዎች ናቸው።"
+            },
+            {
+                id: 58,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Why should loose hair be tied back tightly behind the neck inside the chemistry lab?",
+                questionAm: "በኬሚስትሪ ላቦራቶሪ ውስጥ የተፈታ ረጅም ጸጉር ወደ ኋላ መታሰር ያለበት ለምንድነው?",
+                options: [
+                    { key: "A", text: "To avoid breathing issues" },
+                    { key: "B", text: "To prevent chemical stains on clothes" },
+                    { key: "C", text: "To keep it away from open flames and chemical risks" },
+                    { key: "D", text: "To improve the student's physical balance" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Loose hair can catch fire quickly from Bunsen Burners or drop into active chemical solutions, creating massive danger.",
+                explanationAm: "የተፈታ ጸጉር በቀላሉ ከቡንሰን በርነር እሳት ሊይዝ ወይም ወደ ኬሚካል ፈሳሾች ውስጥ ሊገባ ስለሚችል ወደ ኋላ በጥብቅ መታሰር አለበት።"
+            },
+            {
+                id: 59,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Under what conditions should chemical wastes be disposed of down the school laboratory sink?",
+                questionAm: "በየትኛው ሁኔታዎች ውስጥ የኬሚካል ቆሻሻዎችን በላቦራቶሪ ማጠቢያ ገንዳ (Sink) ውስጥ ማፍሰስ ይቻላል?",
+                options: [
+                    { key: "A", text: "Only under explicit instructions and guidance of the teacher" },
+                    { key: "B", text: "Whenever you finish a chemical reaction" },
+                    { key: "C", text: "If the chemical is colorless and looks like water" },
+                    { key: "D", text: "Anytime to clear space on the workbench" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Many chemicals react violently with plumbing or damage ecosystems. Dispose of them only according to the instructor's guidelines.",
+                explanationAm: "ብዙ ኬሚካሎች ከቧንቧ ጋር መስተጋብር ፈጥረው ጉዳት ስለሚያደርሱ ወይም አካባቢን ስለሚመርዙ ቆሻሻዎችን በአስተማሪው ትዕዛዝ መሰረት ብቻ ማስወገድ ይገባል።"
+            },
+            {
+                id: 60,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the hazard safety symbol depicting an icon with a skull and crossbones warning against?",
+                questionAm: "የሰው አጥንት እና የራስ ቅል የሚያሳየው የላቦራቶሪ የአደጋ ምልክት ምንን ለማስጠንቀቅ ነው?",
+                options: [
+                    { key: "A", text: "Toxic materials that can cause severe illness or death" },
+                    { key: "B", text: "Flammable materials that catch fire instantly" },
+                    { key: "C", text: "High voltage electricity risks" },
+                    { key: "D", text: "Corrosive chemical warning" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "The skull and crossbones symbol indicates highly toxic, poisonous compounds which can be lethal if touched, inhaled, or ingested.",
+                explanationAm: "የራስ ቅል ምስል (Toxic) መርዛማ የሆኑና በሰውነት ላይ ከባድ ጉዳት ወይም ሞት የሚያስከትሉ ኬሚካሎችን ለማሳየት ያገለግላል።"
+            },
+            {
+                id: 61,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "In which section of the formal lab report does the student interpret observations, explain anomalies, and answer questions?",
+                questionAm: "በላቦራቶሪ ሪፖርት ውስጥ ተማሪዎች ትዝብቶቻቸውን የሚተረጉሙበት፣ ልዩነቶችን የሚያብራሩበት እና ጥያቄዎችን የሚመልሱበት የትኛው ክፍል ነው?",
+                options: [
+                    { key: "A", text: "Chemicals Used" },
+                    { key: "B", text: "Discussion / Explanation" },
+                    { key: "C", text: "Objective" },
+                    { key: "D", text: "Date" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "The Discussion section is the analytical core, enabling students to explore error margins, scientific causes, and underlying logic.",
+                explanationAm: "በውይይት ወይም ማብራሪያ (Discussion) ክፍል ውስጥ በሙከራው ወቅት የታዩ እውነታዎች ከሳይንሳዊ ንድፈ-ሀሳብ አንጻር በስፋት ይተነተናሉ።"
+            },
+            {
+                id: 62,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following is categorized under the main umbrella of natural science?",
+                questionAm: "ከሚከተሉት ውስጥ በዋናው የተፈጥሮ ሳይንስ ጥላ ስር የሚመደበው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Sociology" },
+                    { key: "B", text: "Economics" },
+                    { key: "C", text: "Biology" },
+                    { key: "D", text: "History" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Biology is the natural science studying living organisms, their cellular architecture, physiology, evolution, and interactions.",
+                explanationAm: "ባዮሎጂ ስለ ህይወት ያላቸው ነገሮች የሚያጠና የተፈጥሮ ሳይንስ (Natural Science) ዘርፍ ነው።"
+            },
+            {
+                id: 63,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The physical science branch that focuses on nature of matter, energy, mechanics, and light interactions is:",
+                questionAm: "ስለ ቁስ አካል፣ ኃይል (ጉልበት)፣ እንቅስቃሴ እና የብርሃን መስተጋብር የሚያጠናው የተፈጥሮ ሳይንስ ዘርፍ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Chemistry" },
+                    { key: "B", text: "Astronomy" },
+                    { key: "C", text: "Geology" },
+                    { key: "D", text: "Physics" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Physics models physical phenomena using mathematics to discover universal mechanics driving particles, galaxies, and energy forms.",
+                explanationAm: "ፊዚክስ (Physics) ስለ ቁስ አካል፣ ጉልበት እና በመካከላቸው ስላለው መስተጋብር ህጎችን የሚያጠና የሳይንስ ዘርፍ ነው።"
+            },
+            {
+                id: 64,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Ethical research demands 'Carefulness'. Which of the following actively demonstrates this principle?",
+                questionAm: "በስነ-ምግባር ላይ የተመሰረተ ምርምር 'ጥንቃቄን' (Carefulness) ይፈልጋል። ከሚከተሉት ውስጥ ይህንን መርህ በተግባር የሚያሳየው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Avoiding sloppy, negligent errors and recording all steps diligently" },
+                    { key: "B", text: "Falsifying data to speed up product delivery" },
+                    { key: "C", text: "Refusing to allow other peers to review scientific results" },
+                    { key: "D", text: "Excluding scientists from different cultural backgrounds" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Carefulness prevents errors, minimizes technical failures, and ensures that the data represents reproducible facts.",
+                explanationAm: "ጥንቃቄ (Carefulness) በምርምር ወቅት የሚፈጠሩ ጥቃቅንና ጎጂ ስህተቶችን ለመከላከል መረጃዎችን በጥንቃቄ መመዝገብን ያመለክታል።"
+            },
+            {
+                id: 65,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The science branch that deals with cellular and genetic processes of living species is called:",
+                questionAm: "ስለ ህዋሳት (ሴሎች) እና ህያዋን ፍጥረታት ጀነቲክስ የሚያጠናው የሳይንስ ዘርፍ ማን ይባላል?",
+                options: [
+                    { key: "A", text: "Physics" },
+                    { key: "B", text: "Chemistry" },
+                    { key: "C", text: "Biology" },
+                    { key: "D", text: "Geology" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "Biology focuses on anatomy, DNA structure, and ecological mechanisms that support the existence and reproduction of species.",
+                explanationAm: "ባዮሎጂ ስለ ህዋሳት፣ ጂኖች እና ህይወት ያላቸው ነገሮች በሙሉ አወቃቀር የሚያጠና የተፈጥሮ ሳይንስ ዘርፍ ነው።"
+            },
+            {
+                id: 66,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following is a key component under the ethical principle of 'Non-Discrimination' in science?",
+                questionAm: "በሳይንሳዊ ምርምር ውስጥ 'አድልዎ አለማድረግ' (Non-Discrimination) ከሚባለው ስነ-ምግባር ዋና አካል የሆነው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Sharing results only with classmates of similar race" },
+                    { key: "B", text: "Providing equal opportunities regardless of race, gender, or religion" },
+                    { key: "C", text: "Discouraging female professors from publishing papers" },
+                    { key: "D", text: "Allowing only Western scientists to conduct biological research" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Non-discrimination ensures that scientific contributions are judged on academic merit alone, without bias over personal backgrounds.",
+                explanationAm: "አድልዎ አለማድረግ (Non-Discrimination) በጾታ፣ በዘር ወይም በሀይማኖት ሳይለዩ ለሁሉም የሳይንስ ባለሙያዎች እኩል እድል መስጠትን ያረጋግጣል።"
+            },
+            {
+                id: 67,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the safety significance of wearing a dedicated laboratory coat?",
+                questionAm: "የተለየ የላቦራቶሪ ኮት (Lab Coat) መልበስ ያለው የደህንነት ጥቅም ምንድነው?",
+                options: [
+                    { key: "A", text: "To protect civilian clothing and skin from chemical corrosion or burns" },
+                    { key: "B", text: "To make students look like certified doctors" },
+                    { key: "C", text: "To keep the body warm in air-conditioned rooms" },
+                    { key: "D", text: "To eliminate the need for washing hands after experiments" }
+                ],
+                correctAnswer: "A",
+                explanationEn: "Lab coats provide a physical barrier that intercepts acid droplets, dyes, or biohazards before they reach skin or personal clothing.",
+                explanationAm: "የላቦራቶሪ ኮት ኬሚካሎች በልብሳችን ወይም በቆዳችን ላይ ፈስሰው ጉዳት እንዳያደርሱ የሚከላከል ዋና የመከላከያ ልብስ ነው።"
+            },
+            {
+                id: 68,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "What is the primary role of a scientific hypothesis during investigations?",
+                questionAm: "በሳይንሳዊ ምርምር ጊዜ የአንድ ሳይንሳዊ መላምት (Hypothesis) ዋና ሚና ምንድነው?",
+                options: [
+                    { key: "A", text: "To guarantee that the experiment has zero error margins" },
+                    { key: "B", text: "To replace the need for conducting experiments" },
+                    { key: "C", text: "To offer a tentative, testable explanation of observations" },
+                    { key: "D", text: "To prove that conventional science is superior to indigenous science" }
+                ],
+                correctAnswer: "C",
+                explanationEn: "A hypothesis is a testable proposition that guides the experimental design, helping researchers validate or reject a claim.",
+                explanationAm: "መላምት (Hypothesis) በሙከራ ሊፈተሽ የሚችል ጊዜያዊ ማብራሪያ ሲሆን፥ ሳይንሳዊ ሙከራዎችን ለመምራት ያገለግላል።"
+            },
+            {
+                id: 69,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "Which of the following describes the ethical concept of 'Competence' in scientific work?",
+                questionAm: "በሳይንሳዊ ምርምሮች ውስጥ የ'ብቃት' (Competence) ስነ-ምግባርን የሚገልጸው የትኛው ነው?",
+                options: [
+                    { key: "A", text: "Competing aggressively with other laboratories to win funding" },
+                    { key: "B", text: "Maintaining and upgrading your professional skills through ongoing learning" },
+                    { key: "C", text: "Refusing to accept errors highlighted by research peers" },
+                    { key: "D", text: "Excluding junior researchers from laboratory facilities" }
+                ],
+                correctAnswer: "B",
+                explanationEn: "Competence involves lifelong education, professional refinement, and ensuring that you are fully qualified to perform research safely.",
+                explanationAm: "ብቃት (Competence) ማለት ቀጣይነት ባለው ትምህርት የራስን የሙያ ክህሎት ማሳደግና ምርምሮችን በጥራትና በደህንነት ማከናወን መቻል ነው።"
+            },
+            {
+                id: 70,
+                type: "multiple",
+                category: "Multiple Choice / ባለብዙ ምርጫ",
+                categoryColor: "bg-amber-600",
+                questionEn: "The active chemical component derived from Endod berries to control vector snails is known as:",
+                questionAm: "የቀንድ አውጣ በሽታን ለመከላከል ከዕንቆቅ ፍሬዎች የሚገኘው ንቁ ኬሚካላዊ ንጥረ ነገር ማን ይባላል?",
+                options: [
+                    { key: "A", text: "Atropine" },
+                    { key: "B", text: "Quinine" },
+                    { key: "C", text: "Penicillin" },
+                    { key: "D", text: "Saponin" }
+                ],
+                correctAnswer: "D",
+                explanationEn: "Endod berries contain high concentrations of Saponins, which foam in water and damage the breathing apparatus of host snails.",
+                explanationAm: "የዕንቆቅ ፍሬዎች ከፍተኛ መጠን ያለው ሳፖኒን (Saponin) የያዙ ሲሆን፥ ይህም በቀላሉ በውሃ ውስጥ በመሟሟት ቀንድ አውጣዎችን የሚያጠፋ ኬሚካል ነው።"
+            }
+        ];
+
+        // Global State Variables
+        let currentQuestionIndex = 0;
+        let studentResponses = {}; // Map of { questionId: selectedKey }
+        let startTime = null;
+        let timerInterval = null;
+        let studentName = "";
+        let studentId = "";
+
+        window.onload = function() {
+            // Load ledger history on window load
+            renderLedgerTable();
+        };
+
+        // Transition from Info Screen to Quiz Screen
+        function startQuiz() {
+            const nameInput = document.getElementById("student-name");
+            const idInput = document.getElementById("student-id");
+
+            if (!nameInput.value.trim() || !idInput.value.trim()) {
+                alert("Please fill in both Name and ID fields to proceed! / እባክዎን ለመቀጠል ስምና መለያ ቁጥር ያስገቡ!");
+                return;
+            }
+
+            studentName = nameInput.value.trim();
+            studentId = idInput.value.trim();
+
+            // Transition UI
+            document.getElementById("intro-screen").classList.add("hidden");
+            document.getElementById("quiz-window").classList.remove("hidden");
+            document.getElementById("header-progress").classList.remove("hidden");
+
+            // Initialize Timer and State
+            startTime = new Date();
+            timerInterval = setInterval(updateLiveTime, 1000);
+
+            loadQuestion(0);
+        }
+
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const question = quizData[index];
+
+            // Render Header indicators
+            document.getElementById("question-index-badge").textContent = `Question ${index + 1} of ${quizData.length}`;
+            
+            const progressPct = ((index + 1) / quizData.length) * 100;
+            document.getElementById("progress-bar-fill").style.width = `${progressPct}%`;
+            document.getElementById("progress-text").textContent = `Question ${index + 1}/${quizData.length}`;
+
+            // Category configuration
+            const catBanner = document.getElementById("category-banner");
+            catBanner.className = `mb-6 p-4 rounded-2xl text-white font-bold text-sm shadow-sm flex items-center justify-between ${question.categoryColor}`;
+            catBanner.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>${question.category}</span>
+                </div>
+                <span class="text-xs bg-white/20 px-2 py-0.5 rounded-md uppercase tracking-wider">${question.type}</span>
+            `;
+
+            // Load texts
+            document.getElementById("question-text-en").innerHTML = `<span class="text-indigo-600">Q${question.id}:</span> ${question.questionEn}`;
+            document.getElementById("question-text-am").textContent = question.questionAm;
+
+            // Load Interactive Area (Options, true/false, fill-in-blanks)
+            const interactiveArea = document.getElementById("interactive-area");
+            interactiveArea.innerHTML = "";
+
+            const previousAnswer = studentResponses[question.id];
+
+            if (question.type === "multiple" || question.type === "matching" || question.type === "truefalse") {
+                question.options.forEach(option => {
+                    const optionBtn = document.createElement("button");
+                    optionBtn.type = "button";
+                    optionBtn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-all font-medium text-sm flex items-center gap-3 relative focus:outline-none";
+                    optionBtn.id = `opt-${option.key}`;
+                    optionBtn.onclick = () => selectChoice(option.key);
+
+                    // Circle design
+                    const badge = document.createElement("span");
+                    badge.className = "w-7 h-7 flex items-center justify-center rounded-full bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 transition-all";
+                    badge.id = `opt-badge-${option.key}`;
+                    badge.textContent = option.key;
+
+                    const label = document.createElement("span");
+                    label.className = "text-slate-700 font-semibold flex-grow";
+                    label.textContent = option.text;
+
+                    optionBtn.appendChild(badge);
+                    optionBtn.appendChild(label);
+                    interactiveArea.appendChild(optionBtn);
+                });
+            } else if (question.type === "fillblank") {
+                // Render input element with check button
+                const fillContainer = document.createElement("div");
+                fillContainer.className = "space-y-3";
+
+                const inputEl = document.createElement("input");
+                inputEl.type = "text";
+                inputEl.id = "blank-input";
+                inputEl.placeholder = "Type your answer here (Case insensitive)...";
+                inputEl.className = "w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-semibold text-slate-900";
+                
+                if (previousAnswer) {
+                    inputEl.value = previousAnswer;
+                }
+
+                // Attach keypress to make submission seamless
+                inputEl.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        submitBlankAnswer();
+                    }
+                };
+
+                const checkBtn = document.createElement("button");
+                checkBtn.type = "button";
+                checkBtn.onclick = submitBlankAnswer;
+                checkBtn.className = "px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition-all flex items-center gap-2";
+                checkBtn.innerHTML = `<span>Verify Answer / መልስህን ፈትሽ</span> <i class="fa-solid fa-circle-check"></i>`;
+
+                fillContainer.appendChild(inputEl);
+                fillContainer.appendChild(checkBtn);
+                interactiveArea.appendChild(fillContainer);
+            }
+
+            // Manage Feedback panel visibility
+            const feedbackPanel = document.getElementById("feedback-panel");
+            if (previousAnswer) {
+                // If already answered, show explanations directly
+                revealFeedback(question, previousAnswer);
+            } else {
+                feedbackPanel.classList.add("hidden");
+            }
+
+            // Adjust navigation control buttons
+            document.getElementById("btn-back").disabled = (index === 0);
+            
+            if (index === quizData.length - 1) {
+                document.getElementById("btn-next").classList.add("hidden");
+                document.getElementById("btn-finish").classList.remove("hidden");
+            } else {
+                document.getElementById("btn-next").classList.remove("hidden");
+                document.getElementById("btn-finish").classList.add("hidden");
+            }
+
+            updateLiveScoreBadge();
+        }
+
+        function selectChoice(key) {
+            const question = quizData[currentQuestionIndex];
+            
+            // Protect from double-submission in this session
+            if (studentResponses[question.id]) return;
+
+            studentResponses[question.id] = key;
+            revealFeedback(question, key);
+            updateLiveScoreBadge();
+        }
+
+        // Special handling for text fill-in-the-blanks
+        function submitBlankAnswer() {
+            const inputVal = document.getElementById("blank-input").value.trim();
+            if (!inputVal) {
+                alert("Please enter a term to verify! / እባክዎን ባዶ ቦታውን ይሙሉ።");
+                return;
+            }
+
+            const question = quizData[currentQuestionIndex];
+            if (studentResponses[question.id]) return;
+
+            studentResponses[question.id] = inputVal;
+            revealFeedback(question, inputVal);
+            updateLiveScoreBadge();
+        }
+
+        // Render explanation panel
+        function revealFeedback(question, studentAnswer) {
+            const panel = document.getElementById("feedback-panel");
+            const title = document.getElementById("feedback-title");
+            const icon = document.getElementById("feedback-icon");
+            const expEn = document.getElementById("explanation-en");
+            const expAm = document.getElementById("explanation-am");
+
+            panel.classList.remove("hidden");
+
+            // Evaluate correctness
+            let isCorrect = false;
+            if (question.type === "fillblank") {
+                isCorrect = (studentAnswer.toLowerCase() === question.correctAnswer.toLowerCase());
+            } else {
+                isCorrect = (studentAnswer === question.correctAnswer);
+            }
+
+            // Highlight visual option selections
+            if (question.type !== "fillblank") {
+                question.options.forEach(opt => {
+                    const btn = document.getElementById(`opt-${opt.key}`);
+                    const badge = document.getElementById(`opt-badge-${opt.key}`);
+                    if (!btn) return;
+
+                    if (opt.key === question.correctAnswer) {
+                        // Highlight correct green
+                        btn.className = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-50 font-medium text-sm flex items-center gap-3 transition-all";
+                        badge.className = "w-7 h-7 flex items-center justify-center rounded-full bg-emerald-600 text-white font-bold text-xs border border-emerald-500 shadow-md";
+                    } else if (opt.key === studentAnswer) {
+                        // Highlight student wrong selection red
+                        btn.className = "w-full text-left p-4 rounded-xl border border-red-500 bg-red-50 font-medium text-sm flex items-center gap-3 transition-all";
+                        badge.className = "w-7 h-7 flex items-center justify-center rounded-full bg-red-600 text-white font-bold text-xs border border-red-500 shadow-md";
+                    } else {
+                        // Dull other choices
+                        btn.className = "w-full text-left p-4 rounded-xl border border-slate-100 bg-slate-50/50 font-medium text-sm flex items-center gap-3 transition-all opacity-50";
+                    }
+                });
+            } else {
+                // For fill-in-the-blank input color
+                const inputEl = document.getElementById("blank-input");
+                if (isCorrect) {
+                    inputEl.className = "w-full p-4 border border-emerald-500 bg-emerald-50 rounded-xl outline-none text-sm font-bold text-emerald-900";
+                } else {
+                    inputEl.className = "w-full p-4 border border-red-500 bg-red-50 rounded-xl outline-none text-sm font-bold text-red-900";
+                }
+            }
+
+            if (isCorrect) {
+                panel.className = "mt-8 p-6 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900";
+                title.textContent = "Correct Answer! / ትክክለኛ ምላሽ!";
+                icon.innerHTML = `<div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow"><i class="fa-solid fa-circle-check"></i></div>`;
+            } else {
+                panel.className = "mt-8 p-6 rounded-2xl border border-red-200 bg-red-50 text-red-950";
+                
+                let answerDisplay = question.correctAnswer;
+                if (question.type !== "fillblank") {
+                    const matchedOpt = question.options.find(o => o.key === question.correctAnswer);
+                    answerDisplay = `${question.correctAnswer}. ${matchedOpt.text}`;
+                }
+
+                title.innerHTML = `Incorrect! / ትክክል አይደለም! <br><span class="text-xs text-red-600">Correct Answer is: <strong>${answerDisplay}</strong></span>`;
+                icon.innerHTML = `<div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow"><i class="fa-solid fa-circle-xmark"></i></div>`;
+            }
+
+            expEn.textContent = question.explanationEn;
+            expAm.textContent = question.explanationAm;
+        }
+
+        // Navigation Controllers
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function skipQuestion() {
+            // Skips without answering, records as skipped
+            const question = quizData[currentQuestionIndex];
+            if (!studentResponses[question.id]) {
+                studentResponses[question.id] = "SKIPPED";
+            }
+            nextQuestion();
+        }
+
+        // Live calculation of accurate dynamic scoring
+        function calculateScore() {
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+
+            quizData.forEach(q => {
+                const ans = studentResponses[q.id];
+                if (!ans || ans === "SKIPPED") {
+                    skipped++;
+                } else if (q.type === "fillblank") {
+                    if (ans.toLowerCase() === q.correctAnswer.toLowerCase()) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                } else {
+                    if (ans === q.correctAnswer) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                }
+            });
+
+            return { correct, incorrect, skipped };
+        }
+
+        function updateLiveScoreBadge() {
+            const stats = calculateScore();
+            document.getElementById("score-live-badge").textContent = `Score: ${stats.correct} / 70`;
+        }
+
+        // TIMER UTILS
+        function updateLiveTime() {
+            if (!startTime) return;
+            const diff = Math.floor((new Date() - startTime) / 1000);
+            const m = Math.floor(diff / 60);
+            const s = diff % 60;
+            const displayStr = `${m}m ${s}s`;
+            
+            const timerEl = document.getElementById("stats-time");
+            if (timerEl) {
+                timerEl.textContent = displayStr;
+            }
+        }
+
+        function submitAssessment() {
+            clearInterval(timerInterval);
+
+            // Compute Final Metrics
+            const stats = calculateScore();
+            const rawScore = stats.correct;
+            const percentage = Math.round((rawScore / quizData.length) * 100);
+
+            // Store inside Local Storage Ledger for Instructor Dashboard review
+            saveAttemptToLocalLedger(studentName, studentId, rawScore, percentage);
+
+            // Hide Quiz layout, render Dashboard
+            document.getElementById("quiz-window").classList.add("hidden");
+            document.getElementById("header-progress").classList.add("hidden");
+            document.getElementById("results-screen").classList.remove("hidden");
+
+            // Populate dashboard texts
+            document.getElementById("summary-student-name").textContent = studentName;
+            document.getElementById("summary-student-id").textContent = studentId;
+            document.getElementById("diagnostic-percentage").textContent = `${percentage}%`;
+            document.getElementById("diagnostic-raw-score").textContent = `${rawScore} / ${quizData.length} Correct`;
+            
+            document.getElementById("stats-correct").textContent = stats.correct;
+            document.getElementById("stats-incorrect").textContent = stats.incorrect;
+            document.getElementById("stats-skipped").textContent = stats.skipped;
+
+            // Customized title greeting
+            const greetingEl = document.getElementById("results-title-greeting");
+            if (percentage >= 85) {
+                greetingEl.textContent = "Exceptional Work! / እጅግ በጣም ምርጥ!";
+                greetingEl.className = "text-3xl sm:text-5xl font-black tracking-tight text-amber-300";
+            } else if (percentage >= 65) {
+                greetingEl.textContent = "Great Effort! / በጣም ጥሩ!";
+                greetingEl.className = "text-3xl sm:text-5xl font-black tracking-tight text-emerald-300";
+            } else {
+                greetingEl.textContent = "Keep Learning! / በርታ/ቺ!";
+                greetingEl.className = "text-3xl sm:text-5xl font-black tracking-tight text-indigo-200";
+            }
+
+            // Render comprehensive checklist rows for teacher audit
+            renderDetailedReviewPanel();
+        }
+
+        // Saves to local browser cache so teacher can review multiple student attempts on the same device
+        function saveAttemptToLocalLedger(name, id, score, pct) {
+            try {
+                let history = JSON.parse(localStorage.getItem("grade7_quiz_ledger")) || [];
+                history.push({
+                    name: name,
+                    id: id,
+                    score: score,
+                    percentage: pct,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem("grade7_quiz_ledger", JSON.stringify(history));
+                renderLedgerTable();
+            } catch(e) {
+                console.error("Local storage lookup failed", e);
+            }
+        }
+
+        function renderLedgerTable() {
+            const tableBody = document.getElementById("ledger-table-body");
+            tableBody.innerHTML = "";
+            let history = JSON.parse(localStorage.getItem("grade7_quiz_ledger")) || [];
+
+            if (history.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 font-medium">No saved classroom attempts on this computer yet.</td></tr>`;
+                return;
+            }
+
+            // Render in reverse order (most recent first)
+            history.reverse().forEach(attempt => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-slate-900">${attempt.name}</td>
+                    <td class="p-3 font-mono text-xs">${attempt.id}</td>
+                    <td class="p-3">${attempt.score} / 70</td>
+                    <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${attempt.percentage >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${attempt.percentage}%</span></td>
+                    <td class="p-3 text-xs text-slate-400">${attempt.date}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function clearClassroomLedger() {
+            if (confirm("Are you sure you want to permanently delete all local student records? This action cannot be undone.")) {
+                localStorage.removeItem("grade7_quiz_ledger");
+                renderLedgerTable();
+            }
+        }
+
+        function toggleTeacherView() {
+            const panel = document.getElementById("classroom-ledger-panel");
+            const btn = document.getElementById("btn-toggle-teacher");
+            if (panel.classList.contains("hidden")) {
+                panel.classList.remove("hidden");
+                btn.textContent = "Hide Classroom Attempt Ledger";
+            } else {
+                panel.classList.add("hidden");
+                btn.textContent = "Show Classroom Attempt Ledger";
+            }
+        }
+
+        function generateStructuredReportText() {
+            const stats = calculateScore();
+            const percentage = Math.round((stats.correct / quizData.length) * 100);
+            
+            let transcript = `--------------------------------------------------------\n`;
+            transcript += `GRADE 7 SCIENCE DIAGNOSTIC TRANSCRIPT\n`;
+            transcript += `UNIT 1: BASIC CONCEPTS OF SCIENCE ASSESSMENT\n`;
+            transcript += `--------------------------------------------------------\n`;
+            transcript += `STUDENT IDENTIFICATION:\n`;
+            transcript += `- Full Name: ${studentName}\n`;
+            transcript += `- ID Number: ${studentId}\n`;
+            transcript += `- Date Completed: ${new Date().toLocaleString()}\n\n`;
+            transcript += `PERFORMANCE INSIGHTS:\n`;
+            transcript += `- Correct Items: ${stats.correct} out of 70\n`;
+            transcript += `- Incorrect Items: ${stats.incorrect}\n`;
+            transcript += `- Skipped Items: ${stats.skipped}\n`;
+            transcript += `- Efficiency Grade: ${percentage}%\n`;
+            transcript += `--------------------------------------------------------\n`;
+            transcript += `DETAILED ATTEMPT LOG:\n`;
+
+            quizData.forEach((q, i) => {
+                const ans = studentResponses[q.id] || "No Answer";
+                let isCorrect = false;
+                if (q.type === "fillblank") {
+                    isCorrect = (ans.toLowerCase() === q.correctAnswer.toLowerCase());
+                } else {
+                    isCorrect = (ans === q.correctAnswer);
+                }
+                transcript += `Q${q.id} [${q.type.toUpperCase()}]: Student choice: [${ans}] | Correct: [${q.correctAnswer}] -> ${isCorrect ? 'CORRECT' : 'INCORRECT/SKIPPED'}\n`;
+            });
+
+            transcript += `\n--------------------------------------------------------\n`;
+            transcript += `End of Diagnostic Record. Generated securely via Web Immersive.\n`;
+            return transcript;
+        }
+
+        // Dispatch formatted results via local email application
+        function dispatchScoreEmail() {
+            const stats = calculateScore();
+            const percentage = Math.round((stats.correct / quizData.length) * 100);
+            const targetMail = "mesayferedegn2@gmail.com";
+            
+            const subject = encodeURIComponent(`Science Grade 7 Quiz Report - ${studentName} (ID: ${studentId})`);
+            const body = encodeURIComponent(generateStructuredReportText());
+
+            // Build mailto URL
+            const mailtoUrl = `mailto:${targetMail}?subject=${subject}&body=${body}`;
+            
+            // Open user local mail program
+            window.location.href = mailtoUrl;
+        }
+
+        // Clipboard backup utility
+        function copyScoresToClipboard() {
+            const report = generateStructuredReportText();
+            const el = document.createElement('textarea');
+            el.value = report;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alert("Diagnostic report copied successfully! You can paste and email it to mesayferedegn2@gmail.com. / የፈተናው ሪፖርት ተቀድቷል!");
+        }
+
+        // Render granular answer list breakdown for classroom tracking
+        function renderDetailedReviewPanel() {
+            const listContainer = document.getElementById("review-item-list");
+            listContainer.innerHTML = "";
+
+            quizData.forEach((q, idx) => {
+                const studentSelection = studentResponses[q.id];
+                let isCorrect = false;
+
+                if (q.type === "fillblank") {
+                    isCorrect = (studentSelection && studentSelection.toLowerCase() === q.correctAnswer.toLowerCase());
+                } else {
+                    isCorrect = (studentSelection === q.correctAnswer);
+                }
+
+                const card = document.createElement("div");
+                card.className = `p-5 transition-all duration-300 ${isCorrect ? 'bg-emerald-50/20' : 'bg-red-50/20'} flex flex-col md:flex-row gap-4 justify-between items-start border-l-4 ${isCorrect ? 'border-emerald-500' : 'border-red-500'}`;
+
+                // Left Column: Question details
+                const leftCol = document.createElement("div");
+                leftCol.className = "space-y-2 max-w-3xl";
+                
+                leftCol.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded ${q.categoryColor} text-white">${q.category}</span>
+                        <span class="text-xs font-semibold text-slate-400">ID: Q${q.id}</span>
+                    </div>
+                    <h4 class="text-sm sm:text-base font-bold text-slate-900">${q.questionEn}</h4>
+                    <p class="text-xs sm:text-sm text-slate-500">${q.questionAm}</p>
+                    <div class="mt-2 text-xs grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-600 bg-white/50 p-2 rounded-lg border border-slate-100">
+                        <div>🇬🇧 <strong>Explanation:</strong> ${q.explanationEn}</div>
+                        <div>🇪🇹 <strong>ማብራሪያ:</strong> ${q.explanationAm}</div>
+                    </div>
+                `;
+
+                // Right Column: Result summary badges
+                const rightCol = document.createElement("div");
+                rightCol.className = "flex flex-col sm:items-end gap-2 text-xs font-bold shrink-0";
+
+                let chosenText = studentSelection || "Skipped";
+                if (q.type !== "fillblank" && studentSelection && studentSelection !== "SKIPPED") {
+                    const matched = q.options.find(o => o.key === studentSelection);
+                    if (matched) chosenText = `${studentSelection}. ${matched.text}`;
+                }
+
+                let correctText = q.correctAnswer;
+                if (q.type !== "fillblank") {
+                    const matched = q.options.find(o => o.key === q.correctAnswer);
+                    if (matched) correctText = `${q.correctAnswer}. ${matched.text}`;
+                }
+
+                rightCol.innerHTML = `
+                    <span class="px-3 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'} flex items-center gap-1">
+                        <i class="fa-solid ${isCorrect ? 'fa-check' : 'fa-xmark'}"></i>
+                        <span>${isCorrect ? 'Correct / ትክክል' : 'Wrong / ስህተት'}</span>
+                    </span>
+                    <div class="text-slate-500 text-right mt-1 space-y-1">
+                        <div>Your answer: <span class="text-slate-800">${chosenText}</span></div>
+                        <div>Correct answer: <span class="text-emerald-700">${correctText}</span></div>
+                    </div>
+                `;
+
+                card.appendChild(leftCol);
+                card.appendChild(rightCol);
+                listContainer.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
